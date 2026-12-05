@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | Dhaka Bus Route</title>
+    <link rel="stylesheet" href="stylej.css">
+    <link rel="stylesheet" href="report.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="home.html" class="logo">
+                <span class="logo-icon">🚌</span>
+                <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html" class="active" aria-current="page">Report</a>
+                <a href="about.html">About Us</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <span class="small-label">REPORT AN ISSUE</span>
+                <h1>Found a Problem in the Route Data?</h1>
+                <p>
+                    Wrong stop order, missing stop, or changed service information?
+                    Submit a report without logging in — it will be reviewed by our admin team.
+                </p>
+            </div>
+        </section>
+
+        <section class="report-section">
+
+            <div class="report-card" id="reportCard">
+
+                <form id="reportForm" novalidate>
+
+                    <div class="form-row">
+                        <label for="reportCategory">Report type *</label>
+                        <select id="reportCategory" required>
+                            <option value="">Choose a report type…</option>
+                            <option value="wrong_route">Wrong stop order / route information</option>
+                            <option value="missing_stop">Missing stop</option>
+                            <option value="missing_bus">Missing bus / service</option>
+                            <option value="service_issue">Changed service information</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-row">
+                            <label for="reportBus">Related bus (optional)</label>
+                            <select id="reportBus">
+                                <option value="">Not specific / unknown</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="reportRoute">Related route (optional)</label>
+                            <select id="reportRoute">
+                                <option value="">Not specific / unknown</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="reportStop">Related bus stop (optional)</label>
+                        <input type="text" id="reportStop" list="reportStopList" maxlength="100"
+                               placeholder="e.g. Mirpur 10 or Kuril Bishwa Road" autocomplete="off">
+                        <datalist id="reportStopList"></datalist>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="reportDescription">Description *</label>
+                        <textarea id="reportDescription" rows="5" maxlength="1000" required
+                                  placeholder="Describe what needs correction (10 to 1000 characters)…"></textarea>
+                        <small class="char-count"><span id="descriptionCount">0</span> / 1000 (minimum 10 characters)</small>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="form-row">
+                            <label for="reportName">Your name (optional)</label>
+                            <input type="text" id="reportName" maxlength="80"
+                                   placeholder="e.g. Rahim Uddin (or leave blank)" autocomplete="name">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="reportContact">Contact (optional)</label>
+                            <input type="text" id="reportContact" maxlength="120"
+                                   placeholder="Email or phone — visible to admins only">
+                        </div>
+                    </div>
+
+                    <p id="reportMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                    <button type="submit" class="submit-button" id="reportSubmit">
+                        Submit Report <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="report-success" id="reportSuccess" hidden>
+                    <div class="success-icon">✅</div>
+                    <h2>Report Submitted</h2>
+                    <p id="reportSuccessText"></p>
+                    <button type="button" class="secondary-action" id="reportAgain">
+                        Submit Another Report
+                    </button>
+                </div>
+
+            </div>
+
+            <aside class="report-aside">
+                <h3>What happens next?</h3>
+                <ol>
+                    <li>Your report is saved in our database with status <strong>Pending</strong>.</li>
+                    <li>Public submissions never automatically alter route data.</li>
+                    <li>An administrator reviews your report and updates the verified dataset.</li>
+                </ol>
+                <p class="aside-note">
+                    Note: Up to 5 reports can be submitted per hour from one connection.
+                    Optional contact details are only visible to authenticated administrators.
+                </p>
+                <p class="admin-link">
+                    Admin? <a href="admin.html">Open the admin dashboard →</a>
+                </p>
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="home.html" class="logo">
+                    <span class="logo-icon">🚌</span>
+                    <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+                </a>
+                <p>Helping everyone find their way around Dhaka with easier bus route information.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+                <a href="admin.html">Admin</a>
+            </div>
+
+            <div class="footer-info">
+                <h3>Our Goal</h3>
+                <p>Making public transportation information more accessible and convenient for everyone.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Dhaka Bus Route. All rights reserved.</p>
+            <p>Designed for easier journeys in Dhaka.</p>
+        </div>
+    </footer>
+
+    <script src="scriptj.js"></script>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="report.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.env
+backend/.env
+node_modules/
+backend/node_modules/
+backend/data/reports.json
+backend/data/audit_log.json
+backend/data/runtime_catalog.json
+backend/dbg.log
+*.log
+.DS_Store

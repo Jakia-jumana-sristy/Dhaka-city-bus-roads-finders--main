@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore bus routes and their stop order with a schematic Dhaka route map.">
+    <title>View Maps | Dhaka Bus Route</title>
+    <link rel="stylesheet" href="stylej.css">
+    <link rel="stylesheet" href="view-maps.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <span class="logo-icon">🚌</span>
+                <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html" class="active" aria-current="page">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="page-banner-content">
+                <span class="welcome-tag"><span class="welcome-dot"></span> Explore bus routes</span>
+                <h1>View Route <span>Maps</span></h1>
+                <p>Choose a service to follow its stops in the order listed in our route data.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="panel map-picker-panel">
+                <div>
+                    <span class="section-tag">ROUTE EXPLORER</span>
+                    <h2>Select a bus route</h2>
+                    <p>Compare the listed start, end, and stops for each available service.</p>
+                </div>
+                <label for="routeSelect" class="sr-only">Choose a bus route</label>
+                <select id="routeSelect" class="route-select" disabled>
+                    <option>Loading routes…</option>
+                </select>
+                <p id="mapStatus" class="status-message" role="status" aria-live="polite">Loading route data…</p>
+            </div>
+
+            <div id="routeDetails" class="route-details" aria-live="polite">
+                <div class="empty-state">A route diagram will appear here when the route list is ready.</div>
+            </div>
+
+            <aside class="notice-card">
+                <span class="notice-icon" aria-hidden="true">ℹ</span>
+                <p><strong>Schematic view only:</strong> the supplied bus data contains stop names and route order, but no geographic coordinates. This diagram is not to scale and does not show real map locations or live bus positions.</p>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="home.html" class="logo"><span class="logo-icon">🚌</span><span>Dhaka <span class="logo-highlight">Bus Route</span></span></a>
+                <p>Helping everyone find their way around Dhaka with easier bus route information.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+                <a href="admin.html">Admin</a>
+            </div>
+            <div class="footer-info">
+                <h3>Our Goal</h3>
+                <p>Making public transportation information more accessible and convenient for everyone.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Dhaka Bus Route. All rights reserved.</p>
+            <p>Designed for easier journeys in Dhaka.</p>
+        </div>
+    </footer>
+    <script src="scriptj.js"></script>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="view-maps.js"></script>
+</body>
+</html>

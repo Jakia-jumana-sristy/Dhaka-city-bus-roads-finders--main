@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Dhaka Bus Route</title>
+    <link rel="stylesheet" href="stylej.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="home.html" class="logo">
+                <span class="logo-icon">🚌</span>
+                <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <span class="small-label">ADMINISTRATION</span>
+                <h1>Admin Dashboard</h1>
+                <p>Sign in to review customer reports, manage buses, routes and stops, and inspect the audit log.</p>
+            </div>
+        </section>
+
+        <!-- Login view -->
+        <section class="admin-section" id="loginView">
+            <div class="admin-card login-card">
+                <h2>Admin Sign In</h2>
+                <form id="loginForm" novalidate>
+                    <div class="form-row">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" autocomplete="username" placeholder="admin" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" autocomplete="current-password" placeholder="••••••••" required>
+                    </div>
+                    <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+                    <button type="submit" class="primary-button" id="loginSubmit">Sign In</button>
+                </form>
+                <p class="hint">
+                    Credentials are verified on the server using a salted <code>scrypt</code> password hash
+                    and stored in an <code>HttpOnly</code> session cookie.
+                </p>
+            </div>
+        </section>
+
+        <!-- Dashboard view -->
+        <section class="admin-section" id="dashboardView" hidden>
+            <div class="admin-toolbar">
+                <div>
+                    <h2>Control Panel</h2>
+                    <p id="sessionInfo">Signed in</p>
+                </div>
+                <div class="toolbar-actions">
+                    <span class="source-pill" id="dataSourceBadge">source: …</span>
+                    <button type="button" class="tool-button" id="refreshAllButton">↻ Refresh</button>
+                    <button type="button" class="tool-button danger-outline" id="logoutButton">Log Out</button>
+                </div>
+            </div>
+
+            <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                <button type="button" class="tab-button active" role="tab" aria-selected="true" data-tab="reports">Customer Reports</button>
+                <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="buses">Buses &amp; Routes</button>
+                <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="stops">Stops Directory</button>
+                <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="audit">Audit Log</button>
+            </div>
+
+            <p id="dashboardMessage" class="form-message" role="status" aria-live="polite"></p>
+
+            <!-- TAB 1: REPORTS -->
+            <div class="tab-panel" id="tab-reports" role="tabpanel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Customer Reports</h3>
+                        <p id="reportTotal" class="muted-sub">Loading…</p>
+                    </div>
+                    <div class="filter-group">
+                        <label for="reportStatusFilter">Filter by status:</label>
+                        <select id="reportStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="under_review">Under Review</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="dismissed">Dismissed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Reporter</th>
+                                <th>Type &amp; Target</th>
+                                <th>Description</th>
+                                <th>Contact</th>
+                                <th>Status &amp; Audit</th>
+                                <th>Review Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportRows"></tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="reportsEmptyState" hidden>
+                    <h3>No matching reports</h3>
+                    <p>When visitors submit a report matching this filter, it will appear here.</p>
+                </div>
+            </div>
+
+            <!-- TAB 2: BUSES & ROUTES -->
+            <div class="tab-panel" id="tab-buses" role="tabpanel" hidden>
+                <div class="split-grid">
+                    <div class="admin-card compact-card">
+                        <h3 id="busFormTitle">Add New Bus</h3>
+                        <form id="busForm" novalidate>
+                            <input type="hidden" id="editingBusId">
+                            <div class="form-row">
+                                <label for="busIdInput">Bus ID (optional for new)</label>
+                                <input type="text" id="busIdInput" maxlength="20" placeholder="e.g. B007 (auto if blank)">
+                            </div>
+                            <div class="form-row">
+                                <label for="busNameInput">Bus Name *</label>
+                                <input type="text" id="busNameInput" maxlength="100" placeholder="e.g. Turag" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="busSourceInput">Operator / Source Name</label>
+                                <input type="text" id="busSourceInput" maxlength="150" placeholder="e.g. Turag Transport Ltd">
+                            </div>
+                            <p id="busFormMessage" class="form-message" role="status" aria-live="polite"></p>
+                            <div class="form-actions-row">
+                                <button type="submit" class="primary-button" id="busSubmitBtn">Add Bus</button>
+                                <button type="button" class="tool-button" id="busCancelEditBtn" hidden>Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="admin-card compact-card">
+                        <h3 id="routeFormTitle">Add Route to Bus</h3>
+                        <form id="routeForm" novalidate>
+                            <input type="hidden" id="editingRouteId">
+                            <div class="form-grid-2">
+                                <div class="form-row">
+                                    <label for="routeBusSelect">Bus *</label>
+                                    <select id="routeBusSelect" required></select>
+                                </div>
+                                <div class="form-row">
+                                    <label for="routeIdInput">Route ID (optional)</label>
+                                    <input type="text" id="routeIdInput" maxlength="20" placeholder="e.g. R011 (auto)">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <label for="routeNameInput">Route Name *</label>
+                                <input type="text" id="routeNameInput" maxlength="150" placeholder="e.g. Uttara to Motijheel" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="routeStopsInput">Ordered Stops (one per line, min 2) *</label>
+                                <textarea id="routeStopsInput" rows="5" placeholder="Abdullahpur&#10;Airport&#10;Mohakhali"></textarea>
+                                <small class="field-hint">Stops are linked in exact order; new stop names are created automatically.</small>
+                            </div>
+                            <p id="routeFormMessage" class="form-message" role="status" aria-live="polite"></p>
+                            <div class="form-actions-row">
+                                <button type="submit" class="primary-button" id="routeSubmitBtn">Save Route</button>
+                                <button type="button" class="tool-button" id="routeCancelEditBtn" hidden>Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="panel-header" style="margin-top: 24px;">
+                    <div>
+                        <h3>All Buses &amp; Routes</h3>
+                        <p id="busTotal" class="muted-sub">Loading…</p>
+                    </div>
+                </div>
+                <div id="busesList" class="buses-list"></div>
+            </div>
+
+            <!-- TAB 3: STOPS -->
+            <div class="tab-panel" id="tab-stops" role="tabpanel" hidden>
+                <div class="split-grid stops-layout">
+                    <div class="admin-card compact-card">
+                        <h3 id="stopFormTitle">Add New Stop</h3>
+                        <form id="stopForm" novalidate>
+                            <input type="hidden" id="editingStopId">
+                            <div class="form-row">
+                                <label for="stopNameInput">Stop Name (English) *</label>
+                                <input type="text" id="stopNameInput" maxlength="100" placeholder="e.g. Farmgate" required>
+                            </div>
+                            <p id="stopFormMessage" class="form-message" role="status" aria-live="polite"></p>
+                            <div class="form-actions-row">
+                                <button type="submit" class="primary-button" id="stopSubmitBtn">Add Stop</button>
+                                <button type="button" class="tool-button" id="stopCancelEditBtn" hidden>Cancel</button>
+                            </div>
+                        </form>
+                        <p class="hint">
+                            Renaming a stop updates all routes using it automatically.
+                            Stops currently referenced by one or more routes cannot be deleted until removed from those routes.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="panel-header">
+                            <div>
+                                <h3>All Stops</h3>
+                                <p id="stopTotal" class="muted-sub">Loading…</p>
+                            </div>
+                            <div class="filter-group">
+                                <label for="stopFilterInput" class="sr-only">Search stops</label>
+                                <input type="search" id="stopFilterInput" placeholder="Filter stops…" class="inline-search">
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="report-table stops-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Stop Name</th>
+                                        <th>Used in Routes</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stopRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: AUDIT LOG -->
+            <div class="tab-panel" id="tab-audit" role="tabpanel" hidden>
+                <div class="panel-header">
+                    <div>
+                        <h3>Admin Audit Log</h3>
+                        <p id="auditTotal" class="muted-sub">Recent admin activity</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Admin</th>
+                                <th>Action</th>
+                                <th>Entity</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditRows"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="auditEmptyState" hidden>
+                    <h3>No audit events yet</h3>
+                    <p>Actions like logging in, updating reports, and editing buses or stops appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="modal-card">
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmBody"></p>
+            <div class="modal-actions">
+                <button type="button" class="tool-button" id="confirmCancelBtn">Cancel</button>
+                <button type="button" class="danger-button" id="confirmProceedBtn">Confirm Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="home.html" class="logo">
+                    <span class="logo-icon">🚌</span>
+                    <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+                </a>
+                <p>Helping everyone find their way around Dhaka with easier bus route information.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+                <a href="admin.html">Admin</a>
+            </div>
+
+            <div class="footer-info">
+                <h3>Our Goal</h3>
+                <p>Making public transportation information more accessible and convenient for everyone.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Dhaka Bus Route. All rights reserved.</p>
+            <p>Designed for easier journeys in Dhaka.</p>
+        </div>
+    </footer>
+
+    <script src="scriptj.js"></script>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

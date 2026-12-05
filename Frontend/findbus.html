@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Bus | Dhaka Bus Route</title>
+
+    <link rel="stylesheet" href="findbus.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+ <a href="home.html" class="logo">
+                <span class="logo-icon">🚌</span>
+                <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+          </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+ <nav class="nav-links" id="navLinks">
+                <a href="home.html">Home</a>
+                <a href="findbus.html" class="active">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+            </nav>
+
+  </div>
+    </header>
+
+
+    <main>
+   <!-- Page Heading -->
+        <section class="page-header">
+           <div class="page-header-content">
+                <span class="section-tag">PLAN YOUR JOURNEY</span>
+           <h1>Find Your Bus</h1>
+               <p>
+                    Enter your starting point and destination
+                    to discover suitable bus options in Dhaka.
+                </p>
+            </div>
+
+        </section>
+
+ <!-- Search Section -->
+        <section class="search-section">
+           <div class="search-card">
+                <div class="search-card-heading">
+                    <div>
+                        <h2>Where are you going?</h2>
+                        <p>Enter your journey details below.</p>
+                    </div>
+
+                    <span class="search-heading-icon">🚌</span>
+                </div>
+
+                <form id="busSearchForm">
+                    <div class="location-fields">
+                       <div class="location-field">
+                         <label for="fromLocation">
+                                <span class="location-dot from-dot"></span>
+                                From Location
+                            </label>
+                           <div class="input-wrapper">
+                                <span class="input-icon">📍</span>
+                               <input type="text" id="fromLocation"   placeholder="Enter starting location"  autocomplete="off" required >
+                            </div>
+  </div>
+  <button type="button" class="swap-button" id="swapButton"    title="Swap locations"     aria-label="Swap locations"  >
+                            ⇅  </button>
+    <div class="location-field">
+  <label for="toLocation">
+                  <span class="location-dot to-dot"></span>
+                                To Location
+                            </label>
+
+                 <div class="input-wrapper">
+                 <span class="input-icon">📍</span>
+
+                 <input type="text"   id="toLocation"  placeholder="Enter destination"  autocomplete="off"        required >
+                            </div>
+                         </div>
+     </div>
+
+  <div class="search-actions">
+
+<button  type="button"   class="location-button"  id="useLocationButton" >
+      <span>◎</span>
+                Use My Location
+                 </button>
+
+         <div class="main-actions">
+
+                            <button type="button"    class="clear-button"  id="clearButton">  Clear  </button>
+                     <button type="submit" class="search-button">
+                                Search Bus <span>→</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="search-message" id="searchMessage" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Tips -->
+        <section class="search-tips">
+
+            <div class="tip-icon">💡</div>
+
+            <div>
+                <h3>Need help?</h3>
+                <p>
+                    Enter a familiar area, landmark, or bus stop name
+                    as your starting point and destination.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+
+            <div class="results-heading">
+
+                <div>
+                    <span class="section-tag">BUS OPTIONS</span>
+                    <h2>Available Buses</h2>
+                    <p id="resultsDescription">
+                        Search for a journey to see available buses.
+                    </p>
+                </div>
+
+                <span class="results-count" id="resultsCount">
+                    0 Buses
+                </span> </div>
+
+
+            <div class="results-container" id="resultsContainer">
+
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">🚌</div>
+
+                    <h3>Find a Bus for Your Journey</h3>
+
+                    <p>  Enter your starting point and destination
+                        to see matching bus options here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="demo-notice" id="demoNotice">
+                <!-- Demo results are for interface testing only.
+                Actual bus information will be provided through the project database. -->
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="logo"> <span class="logo-icon">🚌</span> <span>Dhaka <span class="logo-highlight">Bus Route</span></span>
+                </a>
+
+                <p>
+                    Helping everyone find their way around Dhaka
+                    with easier bus route information.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="home.html">Home</a>
+                <a href="findbus.html">Find Bus</a>
+                <a href="busroutes.html">Bus Routes</a>
+                <a href="nearby-stops.html">Nearby Stops</a>
+                <a href="view-maps.html">View Map</a>
+                <a href="report.html">Report</a>
+                <a href="about.html">About Us</a>
+                <a href="admin.html">Admin</a>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <h3>Our Goal</h3>
+
+                <p>
+                    Making public transportation information
+                    more accessible and convenient for everyone.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> Dhaka Bus Route.
+                All rights reserved.
+            </p>
+
+            <p>Designed for easier journeys in Dhaka.</p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="findbus.js"></script>
+    <script src="stop-suggestions.js"></script>
+</body>
+</html>

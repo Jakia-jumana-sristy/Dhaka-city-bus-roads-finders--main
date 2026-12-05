@@ -1,0 +1,247 @@
+/* Report page — sits on top of stylej.css (navbar / footer come from there). */
+
+/* Hero (same look as the Bus Routes page) */
+.page-hero {
+    background: linear-gradient(135deg, #eaf6f0, #f0f7fb);
+    padding: 65px 24px;
+    text-align: center;
+}
+
+.page-hero-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.page-hero h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
+    margin: 14px 0;
+    color: #234d40;
+}
+
+.page-hero p {
+    color: #62766d;
+    max-width: 600px;
+    margin: auto;
+    font-size: 16px;
+}
+
+.small-label {
+    color: #299b7e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.report-section {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 20px 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.report-card {
+    background: #ffffff;
+    border: 1px solid #e3ece8;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 14px 34px rgba(20, 60, 48, 0.08);
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+.form-grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.aside-note {
+    font-size: 13px;
+    color: #62766d;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.form-row label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1f2d2a;
+    margin-bottom: 7px;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d3e0da;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1f2d2a;
+    background: #fbfdfc;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    outline: none;
+    border-color: #299b7e;
+    box-shadow: 0 0 0 3px rgba(41, 155, 126, 0.16);
+}
+
+.form-row textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.char-count {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    color: #7a8782;
+    margin-top: 4px;
+}
+
+.form-message {
+    min-height: 22px;
+    font-size: 14px;
+    margin: 4px 0 12px;
+    color: #b45b4d;
+}
+
+.form-message.success {
+    color: #299b7e;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px 18px;
+    background: #299b7e;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.submit-button:hover {
+    background: #20806a;
+}
+
+.submit-button:active {
+    transform: translateY(1px);
+}
+
+.submit-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.report-success {
+    text-align: center;
+    padding: 26px 6px;
+}
+
+.report-success .success-icon {
+    font-size: 46px;
+    margin-bottom: 10px;
+}
+
+.report-success h2 {
+    color: #1f2d2a;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.report-success p {
+    color: #56635e;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.secondary-action {
+    padding: 11px 20px;
+    background: #eef6f3;
+    color: #20806a;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid #cfe6de;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.secondary-action:hover {
+    background: #e2f1eb;
+}
+
+.report-aside {
+    background: #f4faf7;
+    border: 1px solid #dcece5;
+    border-radius: 18px;
+    padding: 26px;
+}
+
+.report-aside h3 {
+    color: #1f2d2a;
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.report-aside ol {
+    margin: 0 0 18px;
+    padding-left: 20px;
+    color: #56635e;
+    line-height: 1.7;
+    font-size: 14.5px;
+}
+
+.report-aside ol li {
+    margin-bottom: 8px;
+}
+
+.admin-link {
+    font-size: 14px;
+    color: #56635e;
+    border-top: 1px dashed #cfe0d9;
+    padding-top: 14px;
+    margin: 0;
+}
+
+.admin-link a {
+    color: #299b7e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+    .report-section {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+    }
+
+    .form-grid-two {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .report-card {
+        padding: 22px;
+    }
+}
