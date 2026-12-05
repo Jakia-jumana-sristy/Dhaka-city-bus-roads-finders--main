@@ -6,4 +6,10 @@
 //
 // Leave it as "" during local development — Frontend/api.js automatically uses
 // http://localhost:8000/api when opened on localhost / 127.0.0.1.
-window.BUS_API_BASE = "";
+
+
+const isLocal = ["localhost", "127.0.0.1", "0.0.0.0"].includes(window.location.hostname);
+
+window.BUS_API_BASE = isLocal
+    ? ""
+    : "https://dhaka-city-bus-roads-finders-main.onrender.com/api";
